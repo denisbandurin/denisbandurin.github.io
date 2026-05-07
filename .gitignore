@@ -1,14 +1,14 @@
-```
+```gitignore
 # Compiled and binary files
 *.pyc
 *.class
 *.o
 *.obj
+*.out
 *.exe
 *.dll
 *.so
 *.a
-*.out
 
 # Dependencies
 node_modules/
@@ -17,15 +17,10 @@ venv/
 __pycache__/
 .mypy_cache/
 .pytest_cache/
-target/
-.gradle/
-
-# Build artifacts
 dist/
 build/
-coverage/
-htmlcov/
-.coverage
+target/
+.gradle/
 
 # Editor/IDE files
 .vscode/
@@ -41,8 +36,11 @@ Thumbs.db
 .env.local
 *.env.*
 
-# Logs
+# Logs and coverage
 *.log
+coverage/
+htmlcov/
+.coverage
 
 # Compressed files
 *.zip
