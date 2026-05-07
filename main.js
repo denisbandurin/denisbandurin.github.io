@@ -1,41 +1,67 @@
-// Get all the navigation links
-var links = document.querySelectorAll("nav li a");
+// Main JavaScript - Improved with better practices and security
 
-// Add a mouseover event listener to each link
-links.forEach(function(link) {
-  link.addEventListener("mouseover", function() {
-    // Add the "blink" class to the link
-    link.classList.add("blink");
+(function() {
+  'use strict';
+
+  // Initialize when DOM is ready
+  document.addEventListener('DOMContentLoaded', function() {
+    initNavigationEffects();
+    initScrollAnimations();
+    initSmoothScroll();
   });
-});
 
-// Add a mouseout event listener to each link
-links.forEach(function(link) {
-  link.addEventListener("mouseout", function() {
-    // Remove the "blink" class from the link
-    link.classList.remove("blink");
-  });
-});
-
-$(document).on("scroll", function() {
-  var pageTop = $(document).scrollTop();
-  var tags = $(".tag");
-
-  for (var i = 0; i < tags.length; i++) {
-    var tag = tags[i];
-
-    if ($(tag).offset().top < pageTop + $(window).height()) {
-      $(tag).addClass("visible");
-    } else {
-      $(tag).removeClass("visible");
-    }
+  // Navigation hover effects
+  function initNavigationEffects() {
+    var links = document.querySelectorAll("nav li a");
+    
+    links.forEach(function(link) {
+      link.addEventListener("mouseenter", function() {
+        this.classList.add("blink");
+      });
+      
+      link.addEventListener("mouseleave", function() {
+        this.classList.remove("blink");
+      });
+    });
   }
-});
 
-$(document).on('click', 'nav a', function(e){
-  e.preventDefault();
-  var sectionId = $(this).attr("href");
-  $("html, body").animate({
-      scrollTop: $(sectionId).offset().top
-  }, 1000);
-});
+  // Scroll animations for sections
+  function initScrollAnimations() {
+    var tags = document.querySelectorAll(".tag");
+    
+    function checkVisibility() {
+      var pageTop = window.scrollY || document.documentElement.scrollTop;
+      var windowHeight = window.innerHeight;
+      
+      tags.forEach(function(tag) {
+        var tagTop = tag.getBoundingClientRect().top + pageTop;
+        
+        if (tagTop < pageTop + windowHeight) {
+          tag.classList.add("visible");
+        }
+      });
+    }
+    
+    // Check on scroll and initial load
+    window.addEventListener('scroll', checkVisibility);
+    checkVisibility();
+  }
+
+  // Smooth scrolling for navigation links
+  function initSmoothScroll() {
+    document.querySelectorAll('nav a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        var targetId = this.getAttribute('href');
+        var targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  }
+})();
