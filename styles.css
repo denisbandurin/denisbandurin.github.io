@@ -1767,6 +1767,20 @@ button {
   transition: background 0.3s var(--ease-fluid);
 }
 
+.project-card-wide {
+  grid-column: 1 / -1;
+}
+
+.project-card-wide .pill-btn {
+  align-self: flex-start;
+}
+
+.project-logo {
+  display: block;
+  width: clamp(190px, 22vw, 280px);
+  height: auto;
+}
+
 .project-card::after {
   content: '::';
   position: absolute;
