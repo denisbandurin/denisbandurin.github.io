@@ -1,4 +1,4 @@
-# banigoden.github.io
+# denisbandurin.github.io
 
 Personal portfolio website for **Denis Bandurin** — DevOps Engineer.
 
