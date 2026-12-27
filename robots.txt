@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://banigoden.github.io/sitemap.xml
+Sitemap: https://denisbandurin.github.io/sitemap.xml
