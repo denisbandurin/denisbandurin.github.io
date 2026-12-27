@@ -653,6 +653,26 @@
   );
   document.querySelectorAll('.milestone-card, .cert-row').forEach((el) => revealObserver.observe(el));
 
+  /* Branded vehicles open bandud.com. Mouse/touch shortcut only: the same link is
+     available to keyboards and screen readers in Projects and Contact. */
+  document.querySelectorAll('#lifted-container, #truck-side, #road-truck-top, .lane-truck-img, .ship-img, #clouds-jet').forEach((img) => {
+    const ctx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+    // offsetX/Y ignore CSS transforms, so this also works on rotated and scaled images.
+    const onVehicle = (e) => {
+      if (!img.naturalWidth || !img.checkVisibility({ opacityProperty: true })) return false;
+      const x = (e.offsetX / img.offsetWidth) * img.naturalWidth;
+      const y = (e.offsetY / img.offsetHeight) * img.naturalHeight;
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.drawImage(img, -Math.floor(x), -Math.floor(y));
+      return ctx.getImageData(0, 0, 1, 1).data[3] > 40;
+    };
+    img.classList.add('brand-hit');
+    img.addEventListener('mousemove', (e) => { img.style.cursor = onVehicle(e) ? 'pointer' : ''; });
+    img.addEventListener('click', (e) => {
+      if (onVehicle(e)) window.open('https://www.bandud.com/', '_blank', 'noopener');
+    });
+  });
+
   /* ------------------------------------------------------------------------
      6. Live Canvas 2D Royal Cobalt Ocean & Dynamic Organic Foam Wake
      ------------------------------------------------------------------------ */
@@ -899,6 +919,7 @@
 
     if (heroCopy) {
       heroCopy.style.opacity = String(heroFade);
+      heroCopy.style.visibility = heroFade < 0.02 ? 'hidden' : ''; // faded copy must not catch clicks
       heroCopy.style.transform = `translate3d(0, ${-loadT * 42}px, 0)`;
     }
     if (craneRig) {
