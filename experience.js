@@ -119,7 +119,7 @@ export default Expirience;
 //     <h2>Java Developer</h2>
 //     <div id="social-media-container">
 //       <a href="https://www.linkedin.com/in/denis-bandurin-52251b114/"> <img class="social-media-icon" src="images/linkedIn.jpeg" alt="LinkedIn"></a>
-//       <a href="https://github.com/banigoden"> <img class="social-media-icon" src="images/github.png" alt="GitHub"></a>
+//       <a href="https://github.com/denisbandurin"> <img class="social-media-icon" src="images/github.png" alt="GitHub"></a>
 //       <a href="https://www.facebook.com/denis.bandurin.33"> <img class="social-media-icon" src="images/facebook.jpeg" alt="Facebook"></a>
 //       <a href="mailto:banigoden@gmail.com"> <img class="social-media-icon" src="images/gmail.jpeg" alt="Email"></a>
 //    </div>
@@ -270,7 +270,7 @@ export default Expirience;
 //     <p>Copyright 2023</p>
 //     <div id="social-media-container">
 //       <a href="https://www.linkedin.com/in/denis-bandurin-52251b114/"> <img class="social-media-icon" src="images/linkedIn.png" alt="LinkedIn"></a>
-//       <a href="https://github.com/banigoden"> <img class="social-media-icon" src="images/github.png" alt="GitHub"></a>
+//       <a href="https://github.com/denisbandurin"> <img class="social-media-icon" src="images/github.png" alt="GitHub"></a>
 //       <a href="https://www.facebook.com/denis.bandurin.33"> <img class="social-media-icon" src="images/facebook.jpeg" alt="Facebook"></a>
 //       <a href="mailto:banigoden@gmail.com"> <img class="social-media-icon" src="images/gmail.jpeg" alt="Email"></a>
 //    </div>
