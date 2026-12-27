@@ -1,12 +1,12 @@
 # denisbandurin.github.io
 
-Personal portfolio website for **Denis Bandurin** — DevOps Engineer.
+Personal portfolio website for **Denis Bandurin** — Platform & SRE Engineer (DevOps).
 
 ## Architecture
 - Zero-build static site (`index.html`, `styles.css`, `fonts.css`, `app.js`) hosted on GitHub Pages.
 - Self-hosted SIL OFL variable fonts (`Tektur`, `IBM Plex Sans`, `JetBrains Mono`) in `fonts/` with zero third-party network requests.
 - Optimized transparent WebP visual assets in `assets/` (~612 KB total) and certificate previews in `images/`.
-- Bilingual `EN / RU` switcher, live scroll-driven Canvas 2D ocean wake, SVG bezier road steering, filterable tech matrix, and accessible certificate lightbox.
+- Trilingual `EN / DE / RU` switcher, ATS-friendly single-page PDF CVs (`cv/Denis-Bandurin-CV-EN.pdf`, `cv/Denis-Bandurin-CV-DE.pdf`), live scroll-driven Canvas 2D ocean wake, SVG bezier road steering, engineering case studies (`#projects`), filterable tech matrix, and accessible certificate lightbox.
 
 ## Security & Standards
 - Strict Content Security Policy (`default-src 'self'`, zero `'unsafe-inline'`, zero `'unsafe-eval'`).

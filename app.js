@@ -21,34 +21,40 @@
      ------------------------------------------------------------------------ */
   const TECH_STACK = [
     { name: 'AWS', sub: 'Cloud Infra', cat: 'cloud', icon: 'cloud' },
+    { name: 'Azure', sub: 'Cloud Infra', cat: 'cloud', icon: 'cloud' },
     { name: 'Terraform', sub: 'IaC', cat: 'cloud', icon: 'hex' },
-    { name: 'VPC & IAM', sub: 'Security', cat: 'cloud', icon: 'shield' },
-    { name: 'Route 53', sub: 'DNS', cat: 'cloud', icon: 'globe' },
-    { name: 'EC2 / RDS', sub: 'Compute & DB', cat: 'cloud', icon: 'server' },
+    { name: 'OpenTofu', sub: 'IaC', cat: 'cloud', icon: 'hex' },
+    { name: 'FinOps', sub: 'Cost & Scaling', cat: 'cloud', icon: 'chart' },
 
     { name: 'Docker', sub: 'Containers', cat: 'cicd', icon: 'box' },
     { name: 'Kubernetes', sub: 'Orchestration', cat: 'cicd', icon: 'cluster' },
     { name: 'Helm', sub: 'Charts', cat: 'cicd', icon: 'helm' },
-    { name: 'Jenkins', sub: 'CI/CD', cat: 'cicd', icon: 'pipe' },
-    { name: 'GitHub Actions', sub: 'Automation', cat: 'cicd', icon: 'flow' },
+    { name: 'ArgoCD', sub: 'GitOps', cat: 'cicd', icon: 'flow' },
+    { name: 'Flux', sub: 'GitOps', cat: 'cicd', icon: 'flow' },
 
+    { name: 'GitHub Actions', sub: 'CI/CD', cat: 'cicd', icon: 'pipe' },
     { name: 'GitLab CI', sub: 'Pipelines', cat: 'cicd', icon: 'pipe' },
+    { name: 'Jenkins', sub: 'Legacy CI/CD', cat: 'cicd', icon: 'pipe' },
+    { name: 'Platform / IDP', sub: 'Self-Service', cat: 'cicd', icon: 'server' },
+    { name: 'SRE (SLI/SLO)', sub: 'Reliability', cat: 'ops', icon: 'pulse' },
+
+    { name: 'Trivy', sub: 'Image / IaC Scan', cat: 'sec', icon: 'shield' },
+    { name: 'Checkov', sub: 'Policy / IaC', cat: 'sec', icon: 'check' },
+    { name: 'HashiCorp Vault', sub: 'Secrets', cat: 'sec', icon: 'shield' },
+    { name: 'Secrets Mgr', sub: 'AWS KMS / IAM', cat: 'sec', icon: 'shield' },
+    { name: 'ISO 27001 / BSI', sub: 'BaFin Aware', cat: 'sec', icon: 'check' },
+
+    { name: 'OpenTelemetry', sub: 'Traces / Logs', cat: 'ops', icon: 'eye' },
+    { name: 'Prometheus', sub: 'Metrics', cat: 'ops', icon: 'pulse' },
+    { name: 'Grafana', sub: 'Dashboards', cat: 'ops', icon: 'chart' },
+    { name: 'Linux', sub: 'Systems', cat: 'ops', icon: 'term' },
+    { name: 'Bash', sub: 'Scripting', cat: 'ops', icon: 'term' },
+
     { name: 'Python', sub: 'Automation', cat: 'code', icon: 'code' },
     { name: 'Java', sub: 'Backend', cat: 'code', icon: 'code' },
     { name: 'Spring Boot', sub: 'Framework', cat: 'code', icon: 'leaf' },
-    { name: 'Bash', sub: 'Scripting', cat: 'ops', icon: 'term' },
-
     { name: 'PostgreSQL', sub: 'Database', cat: 'code', icon: 'db' },
-    { name: 'MySQL', sub: 'Database', cat: 'code', icon: 'db' },
-    { name: 'MongoDB', sub: 'NoSQL', cat: 'code', icon: 'db' },
-    { name: 'Linux', sub: 'Systems', cat: 'ops', icon: 'term' },
-    { name: 'Prometheus', sub: 'Metrics', cat: 'ops', icon: 'pulse' },
-
-    { name: 'Grafana', sub: 'Dashboards', cat: 'ops', icon: 'chart' },
-    { name: 'Git', sub: 'Version Ctrl', cat: 'ops', icon: 'branch' },
-    { name: 'Jira', sub: 'Agile / Scrum', cat: 'ops', icon: 'check' },
-    { name: 'JUnit', sub: 'Testing', cat: 'ops', icon: 'check' },
-    { name: 'Selenium', sub: 'QA Auto', cat: 'ops', icon: 'eye' }
+    { name: 'Git', sub: 'Version Ctrl', cat: 'code', icon: 'branch' }
   ];
 
   const ICON_SHAPES = {
@@ -176,29 +182,151 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Bilingual EN / RU Dictionary (Safe structured segments, no innerHTML)
+     2. Trilingual EN / DE / RU Dictionary (Safe DOM updates, no innerHTML)
      ------------------------------------------------------------------------ */
+  const I18N_DE = {
+    'nav.services': 'Leistungen',
+    'nav.journey': 'Werdegang',
+    'nav.fleet': 'Plattform',
+    'nav.about': 'Profil',
+    'nav.projects': 'Projekte',
+    'nav.stack': 'Stack',
+    'nav.contact': 'Kontakt',
+    'hero.eyebrow': 'Platform- & SRE-Ingenieur · Deutschland',
+    'hero.sub': 'Zwölf Jahre IT-Erfahrung (2015–2027) — Internal Developer Platforms, GitOps-Auslieferung, FinOps-Kostenkontrolle, DevSecOps-Compliance und OpenTelemetry-Observability.',
+    'hero.cta': 'Werdegang ansehen',
+    'hero.cv': 'Lebenslauf (PDF)',
+    'hero.contact': 'Kontakt',
+    'hero.scroll': 'Weiter scrollen',
+    'services.watermark': 'PLATFORM',
+    'services.p1': 'Mehr als klassisches DevOps: Aufbau interner Self-Service-Plattformen (IDPs) mit standardisierten Templates, die Entwicklungsteams messbar entlasten.',
+    'services.p2': 'Kombination aus GitOps (ArgoCD/Flux), DevSecOps & Compliance (ISO 27001, BSI IT-Grundschutz, BaFin-Verständnis), FinOps sowie OpenTelemetry SLI/SLO-Monitoring.',
+    'services.c1.title': 'Platform & GitOps',
+    'services.c1.desc': 'Self-Service-Plattformen und einheitliche Vorlagen auf Kubernetes & Helm — betrieben mit ArgoCD, Flux, GitHub Actions und GitLab CI.',
+    'services.c2.title': 'DevSecOps & FinOps',
+    'services.c2.desc': 'Trivy- & Checkov-Scans, Vault / AWS Secrets Manager, ISO 27001 / BSI IT-Grundschutz & BaFin-Bewusstsein sowie AWS/Azure Cost Gates und Rightsizing.',
+    'services.c3.title': 'Observability & SRE',
+    'services.c3.desc': 'Ganzheitliche Telemetrie mit OpenTelemetry (Traces, Logs, Metriken), Prometheus, Grafana sowie klare SLIs/SLOs und Error Budgets.',
+    'services.cta': 'Gesamter Stack',
+    'road.kicker': 'Continuous Delivery',
+    'road.text': '12 Jahre IT-Fundament — auf dem Weg in die Cloud',
+    'exp.summary': 'Jede Station schärfte eine weitere Ebene des Stacks: Unternehmensnetzwerke, Linux-Betrieb, automatisierte QA bei Oracle und moderne DevOps-Automatisierung.',
+    'exp.r1.date': '2023 — heute',
+    'exp.r1.role': 'Freelance DevOps-Ingenieur',
+    'exp.r1.company': 'Selbstständig · Remote',
+    'exp.r1.b1': 'Aufbau von AWS-Infrastruktur als Code mit Terraform: EC2, S3, VPC, Security Groups, IAM-Rollen, RDS und Route 53.',
+    'exp.r1.b2': 'Implementierung und Automatisierung von CI/CD-Workflows mit Jenkins für Build-, Test- und Deployment-Phasen.',
+    'exp.r1.b3': 'Containerisierte Anwendungen mit Docker, Kubernetes und Helm-Charts betrieben und orchestriert.',
+    'exp.r2.date': 'Jul 2021 — Sep 2022 · 1 J. 3 Mon.',
+    'exp.r2.role': 'QA-Ingenieur',
+    'exp.r2.company': 'Oracle · St. Petersburg',
+    'exp.r2.b1': 'Entwicklung und Pflege automatisierter Testsuiten in Python und Bash für Cloud-Dienste, Oracle Linux und Kernel-Funktionen.',
+    'exp.r2.b2': 'Analyse von Netzwerk- und Speichertreiber-Fehlern gemeinsam mit Entwicklern in Jira innerhalb eines agilen Teams.',
+    'exp.r2.b3': 'Verbesserung von CI-Testframeworks und automatisierten Ausführungen über Jenkins.',
+    'exp.r3.date': 'Jun 2017 — Jun 2021 · 4 J. 1 Mon.',
+    'exp.r3.role': 'Systemadministrator',
+    'exp.r3.company': 'Kelly Services · Enterprise-Kunden vor Ort',
+    'exp.r3.b1': '1st- und 2nd-Level-Infrastruktursupport bei Japan Tobacco International, Peterform (Magna), Tikkurila, Heineken und Konecranes.',
+    'exp.r3.b2': 'Administration von Windows-Systemen, Active Directory, Remote-Desktop-Diensten und Netzwerkkomponenten.',
+    'exp.r3.b3': 'Erfolg: Eigene Java- + LDAP-Anwendung entwickelt, die Active-Directory-Daten nach Excel exportiert und die Benutzerinventarisierung erheblich beschleunigt hat.',
+    'exp.r4.date': 'Jun 2016 — Jun 2017 · 1 J. 1 Mon.',
+    'exp.r4.role': 'Systemadministrator',
+    'exp.r4.company': 'Handelsunternehmen List · St. Petersburg',
+    'exp.r4.b1': 'Wartung von Linux-Client-/Serversystemen, Sicherheitsmonitoring und MySQL-Datenbanken.',
+    'exp.r4.b2': 'Einrichtung und Betrieb von IP-Kameras, Telefonie und D-Link-Netzwerkroutern.',
+    'exp.r5.date': 'Sep 2015 — Mär 2016 · 7 Mon.',
+    'exp.r5.role': 'Systemadministrator',
+    'exp.r5.company': 'Workshop of Health · St. Petersburg',
+    'exp.r5.b1': 'Administration von Windows Server 2008 (AD), Hyper-V-Virtualisierung, lokalen/entfernten Servern und Backups.',
+    'exp.r5.b2': 'Verwaltung von Linux-Konten und Zugriffsrechten sowie Cisco- und D-Link-Routing-Hardware.',
+    'ocean.f1.title': 'FinOps & Cloud IaC',
+    'ocean.f1.desc': 'AWS/Azure Cost Gates in CI/CD, Rightsizing, Autoscaling und Kostenreports auf Basis von Terraform-Modulen.',
+    'ocean.f2.title': 'Platform & GitOps',
+    'ocean.f2.desc': 'Self-Service-Templates für Kubernetes & Helm, deklarativ synchronisiert via ArgoCD, Flux, GitHub Actions und GitLab CI.',
+    'ocean.f3.title': 'DevSecOps & Compliance',
+    'ocean.f3.desc': 'Trivy- & Checkov-Scans, Vault / AWS Secrets Manager sowie Ausrichtung an ISO 27001, BSI IT-Grundschutz und BaFin.',
+    'ocean.f4.title': 'Observability & SRE',
+    'ocean.f4.desc': 'Einheitliche Traces, Logs und Metriken mit OpenTelemetry, Prometheus und Grafana entlang klarer SLIs und SLOs.',
+    'ocean.finale.desc': 'Wenn in der Produktion Unerwartetes passiert, schützen ruhige Analyse und klare Automatisierung den Zeitplan.',
+    'clouds.kicker': 'Cloud-Architektur',
+    'clouds.title': 'Skalierung über Bare Metal hinaus',
+    'cred.eyebrow': 'Profil & Ausbildung',
+    'about.lead': 'Mit zwölf Jahren IT-Erfahrung (2015–2027) entwickelte ich mich von Systemadministration und Cloud-QA bei Oracle hin zu Platform Engineering & SRE — weg vom reinen DevOps hin zu internen Self-Service-Plattformen.',
+    'about.p1': 'Seit 2018 bilde ich mich konsequent in Softwareentwicklung und Cloud-Technologien weiter — darunter Java-Kurse an der Universität Helsinki und TopJava, Docker-Praxislabs bei KodeKloud sowie AWS-Kursarbeit. Mein Ziel ist die Entwicklung zum Cloud Architect.',
+    'about.p2': 'Abseits von Terminal und Terraform bin ich ruhig und geduldig. Ausgleich finde ich bei Volleyball, Fotografie und Reisen.',
+    'cert.view': 'Ansehen',
+    'cert.badge': 'Zertifikat',
+    'cert.architect.title': 'Cloud Architect',
+    'cert.architect.issuer': 'Zertifizierung im Bereich Cloud-Architektur',
+    'cert.architect.desc': 'Entwurf ausfallsicherer, skalierbarer und sicherer Cloud-Infrastrukturen über Compute, Netzwerk, Storage, IAM und Kostenoptimierung.',
+    'cert.cyber.title': 'Cybersecurity',
+    'cert.cyber.issuer': 'Zertifizierung im Bereich Cybersicherheit',
+    'cert.cyber.desc': 'Sicherheitsgrundlagen, Netzwerkschutz, Zugriffskontrolle, Risikoanalyse sowie Härtung von Linux- und Cloud-Umgebungen.',
+    'cert.aws.title': 'Ultimate AWS Certified Developer Associate (DVA-C02)',
+    'cert.aws.desc': 'Vertiefung in AWS-Basisdienste, IAM, Serverless, RDS, Deployment-Pipelines und cloud-natives Anwendungsdesign.',
+    'cert.docker.title': 'Docker for the Absolute Beginner — Praxis-Labs',
+    'cert.docker.desc': 'Container-Images erstellen, Netzwerke, Volumes, Docker Compose und Grundlagen der Orchestrierung.',
+    'cert.agile.title': 'Agile Software Development',
+    'cert.agile.desc': 'Iterative Auslieferung, Scrum-Workflows, interdisziplinäre Zusammenarbeit und kontinuierliches Feedback.',
+    'cert.topjava.title': 'Praktikum Java Enterprise Developer',
+    'cert.topjava.desc': 'Enterprise-Anwendung mit Spring 5, Spring Security, JPA/Hibernate, PostgreSQL, REST-APIs und 100+ JUnit5-Tests.',
+    'cert.helsinki2.title': 'Object-Oriented Programming with Java, Part II',
+    'cert.helsinki2.desc': '50 Programmieraufgaben zu OOP-Architektur, Schnittstellen, Collections und automatisierten Tests.',
+    'cert.helsinki1.title': 'Object-Oriented Programming with Java, Part I',
+    'cert.helsinki1.desc': 'Alle 109 grundlegenden Java-Programmierübungen mit voller Punktzahl abgeschlossen.',
+    'cert.uni.title': 'Spezialist (Diplom-Äquivalent) — Informationssicherheit',
+    'cert.uni.issuer': 'Staatliche Universität Wolgograd',
+    'cert.uni.desc': 'Fünfjähriges Studium in Computersicherheit, Netzwerkprotokollen, Kryptographie und Systemtechnik.',
+    'proj.eyebrow': 'Ausgewählte Arbeit',
+    'proj.p1.tag': 'Cloud, FinOps & Sicherheit',
+    'proj.p1.title': 'AWS/Azure IaC, FinOps & DevSecOps',
+    'proj.p1.desc': 'Standardisierte Terraform/OpenTofu-Blueprints mit CI/CD Cost Gates, Rightsizing, Autoscaling, Kostenreports, Trivy/Checkov-Scans, Vault / AWS Secrets Manager sowie ISO 27001- & BSI-IT-Grundschutz-Ausrichtung.',
+    'proj.p2.tag': 'Platform & GitOps',
+    'proj.p2.title': 'IDP, GitOps & Observability',
+    'proj.p2.desc': 'Self-Service-Templates für Kubernetes & Helm, synchronisiert mit ArgoCD/Flux, GitHub Actions & GitLab CI — ergänzt um OpenTelemetry (Traces, Logs, Metriken), Prometheus, Grafana und SLIs/SLOs.',
+    'proj.p3.tag': 'Oracle QA-Automatisierung',
+    'proj.p3.title': 'Linux- & Cloud-Testsuiten',
+    'proj.p3.desc': 'Automatisierte Testsuiten in Python und Bash für Oracle Linux, Cloud-Dienste sowie Kernel-, Speicher- und Netzwerktreiber in Jenkins.',
+    'proj.p4.tag': 'Internes Werkzeug',
+    'proj.p4.title': 'Active Directory LDAP-Exporter',
+    'proj.p4.desc': 'Eigene Java-Anwendung zur Abfrage von Active Directory per LDAP und strukturiertem Excel-Export für schnellere Benutzerinventarisierung.',
+    'proj.note': 'Detaillierte Architektur-Durchsprachen und Repository-Links auf Anfrage im Gespräch.',
+    'stack.eyebrow': 'Technologien',
+    'stack.title': 'Stack & Umgebungen',
+    'stack.f.all': 'Alle',
+    'stack.f.cloud': 'Cloud & FinOps',
+    'stack.f.cicd': 'Platform & GitOps',
+    'stack.f.sec': 'DevSecOps',
+    'stack.f.ops': 'Observability & Ops',
+    'stack.f.code': 'Backend & Daten',
+    'stack.clients': 'Unterstützte Enterprise-Umgebungen',
+    'footer.eyebrow': 'Offen für Platform-Engineering-, SRE- & Cloud-Positionen',
+    'footer.top': 'Nach oben'
+  };
+
   const I18N_RU = {
     'nav.services': 'Компетенции',
     'nav.journey': 'Опыт',
     'nav.fleet': 'Подход',
     'nav.about': 'О себе',
+    'nav.projects': 'Проекты',
     'nav.stack': 'Стек',
     'nav.contact': 'Контакты',
-    'hero.eyebrow': 'DevOps-инженер · Германия',
-    'hero.sub': 'Двенадцать лет в IT (2015–2027) — проектирую AWS-инфраструктуру, Kubernetes-платформы и автоматизированные CI/CD-пайплайны от кода до продакшена.',
+    'hero.eyebrow': 'Platform & SRE-инженер · Германия',
+    'hero.sub': 'Двенадцать лет в IT (2015–2027) — создаю внутренние self-service платформы (IDP), GitOps-доставку, FinOps-контроль, DevSecOps-комплаенс и наблюдаемость на OpenTelemetry.',
     'hero.cta': 'Смотреть опыт',
+    'hero.cv': 'Скачать CV (PDF)',
     'hero.contact': 'Связаться',
     'hero.scroll': 'Листайте вниз',
-    'services.watermark': 'DEVOPS',
-    'services.p1': 'От системного администрирования Linux и облачного QA в Oracle до AWS на Terraform и кластеров Kubernetes — инженерная дисциплина на каждом этапе.',
-    'services.p2': 'Сочетаю бэкенд-опыт (Java, Python, Bash) с предсказуемой доставкой инфраструктуры и спокойной отладкой.',
-    'services.c1.title': 'Облако и IaC',
-    'services.c1.desc': 'Архитектуры AWS как код на Terraform — EC2, VPC, S3, RDS, IAM и Route 53 с полной воспроизводимостью.',
-    'services.c2.title': 'Контейнеры и CI/CD',
-    'services.c2.desc': 'Docker, оркестрация Kubernetes и Helm, автоматизация сборок и релизов в Jenkins, GitHub Actions и GitLab CI.',
-    'services.c3.title': 'Системы и QA',
-    'services.c3.desc': 'Администрирование Linux, скрипты Python и Bash, мониторинг Prometheus и Grafana, опыт QA на уровне ядра.',
+    'services.watermark': 'PLATFORM',
+    'services.p1': 'Больше чем просто «DevOps»: проектирую внутренние self-service платформы (IDP) и единые шаблоны, снижая нагрузку на продуктовые команды.',
+    'services.p2': 'Сочетаю GitOps (ArgoCD/Flux), DevSecOps и комплаенс (ISO 27001, BSI IT-Grundschutz, BaFin), FinOps-контроль расходов и наблюдаемость SLI/SLO на OpenTelemetry.',
+    'services.c1.title': 'Platform и GitOps',
+    'services.c1.desc': 'Внутренние платформы и единые шаблоны на Kubernetes и Helm — доставка через ArgoCD, Flux, GitHub Actions и GitLab CI.',
+    'services.c2.title': 'DevSecOps и FinOps',
+    'services.c2.desc': 'Сканирование Trivy и Checkov, Vault / AWS Secrets Manager, ISO 27001 / BSI IT-Grundschutz и BaFin, плюс cost gates в CI/CD и оптимизация AWS/Azure.',
+    'services.c3.title': 'Observability и SRE',
+    'services.c3.desc': 'Единая телеметрия на OpenTelemetry (трейсы, логи, метрики), Prometheus, Grafana и работа через SLI/SLO.',
     'services.cta': 'Весь стек',
     'road.kicker': 'Непрерывная доставка',
     'road.text': '12 лет опыта в IT — к облачной скорости',
@@ -231,19 +359,19 @@
     'exp.r5.company': 'Мастерская Здоровья · Санкт-Петербург',
     'exp.r5.b1': 'Администрирование Windows Server 2008 (AD), Hyper-V, локальных и удалённых серверов, резервного копирования.',
     'exp.r5.b2': 'Управление правами доступа в Linux и настройка маршрутизаторов Cisco и D-Link.',
-    'ocean.f1.title': 'IaC и автоматизация',
-    'ocean.f1.desc': 'Воспроизводимые окружения AWS в Terraform: VPC, EC2, S3, IAM, RDS и Route 53.',
-    'ocean.f2.title': 'Контейнеры в проде',
-    'ocean.f2.desc': 'Упаковка сервисов в Docker и оркестрация кластеров через Kubernetes и Helm.',
-    'ocean.f3.title': 'CI/CD-доставка',
-    'ocean.f3.desc': 'Автоматические циклы сборки, проверки и релиза в Jenkins, GitHub Actions и GitLab CI.',
-    'ocean.f4.title': 'Linux и наблюдаемость',
-    'ocean.f4.desc': 'Глубокая база Linux и Bash в связке с метриками Prometheus и дашбордами Grafana.',
+    'ocean.f1.title': 'FinOps и Cloud IaC',
+    'ocean.f1.desc': 'Cost gates в CI/CD, rightsizing, автоскейлинг и отчёты по расходам AWS/Azure поверх Terraform-модулей.',
+    'ocean.f2.title': 'Platform и GitOps',
+    'ocean.f2.desc': 'Self-service шаблоны для Kubernetes и Helm, декларативная синхронизация через ArgoCD, Flux, GitHub Actions и GitLab CI.',
+    'ocean.f3.title': 'DevSecOps и комплаенс',
+    'ocean.f3.desc': 'Trivy и Checkov, Vault / AWS Secrets Manager, ориентир на ISO 27001, BSI IT-Grundschutz и BaFin.',
+    'ocean.f4.title': 'Observability и SRE',
+    'ocean.f4.desc': 'Единый стек трейсов, логов и метрик: OpenTelemetry, Prometheus и Grafana с фокусом на SLI/SLO.',
     'ocean.finale.desc': 'Когда в продакшене происходит сбой, спокойный разбор и чистая автоматизация спасают сроки.',
     'clouds.kicker': 'Облачная архитектура',
     'clouds.title': 'Масштаб за пределами железа',
     'cred.eyebrow': 'Профиль и образование',
-    'about.lead': 'За двенадцать лет в IT (2015–2027) я прошёл путь от системного администрирования и облачного QA в Oracle к DevOps — объединив дисциплину бэкенд-разработки и надёжность инфраструктуры.',
+    'about.lead': 'За двенадцать лет в IT (2015–2027) я прошёл путь от системного администрирования и облачного QA в Oracle к Platform Engineering & SRE — развивая внутренние self-service платформы вместо разрозненного DevOps.',
     'about.p1': 'С 2018 года постоянно развиваюсь в разработке и облаках: прошёл курсы Java в Университете Хельсинки и TopJava, практические лабораторные по Docker в KodeKloud и курс AWS. Цель — вырасти до позиции Cloud/DevOps-архитектора.',
     'about.p2': 'Вне терминала и Terraform-планов я спокойный и терпеливый человек. В свободное время увлекаюсь волейболом, фотографией и путешествиями.',
     'cert.view': 'Открыть',
@@ -269,46 +397,73 @@
     'cert.uni.title': 'Специалитет — Информационная безопасность',
     'cert.uni.issuer': 'Волгоградский государственный университет',
     'cert.uni.desc': 'Пятилетняя база по безопасности компьютерных систем, сетевым протоколам и криптографии.',
+    'proj.eyebrow': 'Ключевые кейсы',
+    'proj.p1.tag': 'Cloud, FinOps и Security',
+    'proj.p1.title': 'AWS/Azure IaC, FinOps и DevSecOps',
+    'proj.p1.desc': 'Шаблоны Terraform/OpenTofu с cost gates в CI/CD, rightsizing, автоскейлингом, отчётами по расходам, сканированием Trivy/Checkov, Vault / AWS Secrets Manager и соответствием ISO 27001 / BSI IT-Grundschutz.',
+    'proj.p2.tag': 'Platform и GitOps',
+    'proj.p2.title': 'IDP, GitOps и Observability',
+    'proj.p2.desc': 'Self-service шаблоны для Kubernetes и Helm, синхронизация ArgoCD/Flux с GitHub Actions и GitLab CI, единая наблюдаемость OpenTelemetry (трейсы, логи, метрики), Prometheus, Grafana и SLI/SLO.',
+    'proj.p3.tag': 'QA-автоматизация в Oracle',
+    'proj.p3.title': 'Тестовые наборы Linux и Cloud',
+    'proj.p3.desc': 'Автотесты на Python и Bash для проверки Oracle Linux, облачных сервисов, сетевых и дисковых драйверов в Jenkins CI.',
+    'proj.p4.tag': 'Внутренний инструмент',
+    'proj.p4.title': 'Active Directory LDAP-экспортёр',
+    'proj.p4.desc': 'Java-приложение для выгрузки пользователей Active Directory по LDAP в Excel, заметно ускорившее инвентаризацию учётных записей.',
+    'proj.note': 'Подробные схемы архитектуры и ссылки на репозитории предоставляются по запросу на собеседовании.',
     'stack.eyebrow': 'Инструменты',
     'stack.title': 'Стек и опыт',
     'stack.f.all': 'Все',
-    'stack.f.cloud': 'Облако и IaC',
-    'stack.f.cicd': 'Контейнеры и CI/CD',
+    'stack.f.cloud': 'Cloud и FinOps',
+    'stack.f.cicd': 'Platform и GitOps',
+    'stack.f.sec': 'DevSecOps',
+    'stack.f.ops': 'Observability и Ops',
     'stack.f.code': 'Бэкенд и БД',
-    'stack.f.ops': 'Ops и QA',
     'stack.clients': 'Enterprise-среды и компании',
-    'footer.eyebrow': 'Открыт к позициям DevOps / Platform Engineer',
+    'footer.eyebrow': 'Открыт к позициям Platform Engineering / SRE / Cloud',
     'footer.top': 'Наверх'
   };
 
   // Safe structured multi-line blocks rendered via text nodes & spans (never innerHTML)
   const RICH_BLOCKS = {
     'services.headline': {
-      en: [{ t: 'Everything your' }, { br: true }, { t: 'infrastructure needs.' }, { br: true }, { t: 'Under one pipeline.', cls: 'muted-line' }],
-      ru: [{ t: 'Всё, что нужно' }, { br: true }, { t: 'инфраструктуре.' }, { br: true }, { t: 'В одном пайплайне.', cls: 'muted-line' }]
+      en: [{ t: 'Internal platforms.' }, { br: true }, { t: 'GitOps & FinOps.' }, { br: true }, { t: 'Built for SRE teams.', cls: 'muted-line' }],
+      de: [{ t: 'Interne Plattformen.' }, { br: true }, { t: 'GitOps & FinOps.' }, { br: true }, { t: 'Für SRE-Teams.', cls: 'muted-line' }],
+      ru: [{ t: 'Внутренние платформы.' }, { br: true }, { t: 'GitOps и FinOps.' }, { br: true }, { t: 'Для SRE-команд.', cls: 'muted-line' }]
     },
     'exp.heading': {
       en: [{ t: 'Reliability', cls: 'muted' }, { t: 'at every' }, { br: true }, { t: 'milestone' }],
+      de: [{ t: 'Zuverlässig', cls: 'muted' }, { t: 'an jedem' }, { br: true }, { t: 'Meilenstein' }],
       ru: [{ t: 'Надёжность', cls: 'muted' }, { t: 'на каждом' }, { br: true }, { t: 'этапе' }]
     },
     'ocean.statement': {
       en: [{ t: 'Infrastructure' }, { br: true }, { t: 'that works' }, { br: true }, { t: 'as hard as' }, { br: true }, { t: 'you do.' }],
+      de: [{ t: 'Infrastruktur,' }, { br: true }, { t: 'die so hart' }, { br: true }, { t: 'arbeitet wie' }, { br: true }, { t: 'Ihr Team.' }],
       ru: [{ t: 'Инфраструктура,' }, { br: true }, { t: 'которая работает' }, { br: true }, { t: 'так же надёжно,' }, { br: true }, { t: 'как вы.' }]
     },
     'ocean.finale.title': {
       en: [{ t: 'Built for' }, { br: true }, { t: 'resilience' }],
+      de: [{ t: 'Gebaut für' }, { br: true }, { t: 'Resilienz' }],
       ru: [{ t: 'Создано для' }, { br: true }, { t: 'устойчивости' }]
     },
     'cred.title': {
       en: [{ t: 'About &' }, { br: true }, { t: 'credentials', cls: 'muted' }],
+      de: [{ t: 'Profil &' }, { br: true }, { t: 'Zertifikate', cls: 'muted' }],
       ru: [{ t: 'О себе и' }, { br: true }, { t: 'сертификаты', cls: 'muted' }]
     },
     'cred.meta': {
-      en: [{ t: 'DevOps Engineer' }, { br: true }, { t: 'Based in Germany' }, { br: true }, { t: '12 years in IT (2015–2027)' }],
-      ru: [{ t: 'DevOps-инженер' }, { br: true }, { t: 'Германия' }, { br: true }, { t: '12 лет в IT (2015–2027)' }]
+      en: [{ t: 'Platform & SRE Engineer' }, { br: true }, { t: 'Based in Germany' }, { br: true }, { t: '12 years in IT (2015–2027)' }],
+      de: [{ t: 'Platform- & SRE-Ingenieur' }, { br: true }, { t: 'Standort Deutschland' }, { br: true }, { t: '12 Jahre IT (2015–2027)' }],
+      ru: [{ t: 'Platform & SRE-инженер' }, { br: true }, { t: 'Германия' }, { br: true }, { t: '12 лет в IT (2015–2027)' }]
+    },
+    'proj.title': {
+      en: [{ t: 'Projects &' }, { br: true }, { t: 'case studies', cls: 'muted' }],
+      de: [{ t: 'Projekte &' }, { br: true }, { t: 'Fallstudien', cls: 'muted' }],
+      ru: [{ t: 'Проекты и' }, { br: true }, { t: 'кейсы', cls: 'muted' }]
     },
     'footer.title': {
       en: [{ t: "Let's build" }, { br: true }, { t: 'reliable' }, { br: true }, { t: 'systems.', cls: 'muted' }],
+      de: [{ t: 'Bauen wir' }, { br: true }, { t: 'zuverlässige' }, { br: true }, { t: 'Systeme.', cls: 'muted' }],
       ru: [{ t: 'Построим' }, { br: true }, { t: 'надёжные' }, { br: true }, { t: 'системы.', cls: 'muted' }]
     }
   };
@@ -335,23 +490,35 @@
     EN_DEFAULTS[el.dataset.i18n] = el.textContent;
   });
 
+  const DICTS = { de: I18N_DE, ru: I18N_RU };
+  const heroCvBtn = document.getElementById('hero-cv-btn');
+  const projectsCvBtn = document.getElementById('projects-cv-btn');
+
   function setLanguage(lang) {
-    const safeLang = lang === 'ru' ? 'ru' : 'en';
+    const safeLang = lang === 'de' || lang === 'ru' ? lang : 'en';
     document.documentElement.lang = safeLang;
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       const isActive = btn.dataset.lang === safeLang;
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-pressed', String(isActive));
     });
+    const dict = DICTS[safeLang];
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const k = el.dataset.i18n;
-      el.textContent = safeLang === 'ru' && I18N_RU[k] ? I18N_RU[k] : EN_DEFAULTS[k];
+      el.textContent = dict && dict[k] ? dict[k] : EN_DEFAULTS[k];
     });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => {
       const k = el.dataset.i18nHtml;
       if (RICH_BLOCKS[k]) {
         renderRichBlock(el, RICH_BLOCKS[k][safeLang]);
       }
+    });
+    // Point Download CV buttons to German Lebenslauf in DE mode, English ATS CV otherwise
+    const cvFile = safeLang === 'de' ? 'Denis-Bandurin-CV-DE.pdf' : 'Denis-Bandurin-CV-EN.pdf';
+    [heroCvBtn, projectsCvBtn].forEach((btn) => {
+      if (!btn) return;
+      btn.setAttribute('href', `cv/${cvFile}`);
+      btn.setAttribute('download', cvFile);
     });
     try {
       localStorage.setItem('db-lang', safeLang);
@@ -363,7 +530,8 @@
   });
 
   try {
-    if (localStorage.getItem('db-lang') === 'ru') setLanguage('ru');
+    const saved = localStorage.getItem('db-lang');
+    if (saved === 'de' || saved === 'ru') setLanguage(saved);
   } catch (_) {}
 
   /* ------------------------------------------------------------------------
@@ -659,6 +827,7 @@
   const cloudsJet = document.getElementById('clouds-jet');
 
   const credentialsSec = document.getElementById('credentials');
+  const projectsSec = document.getElementById('projects');
   const stackSec = document.getElementById('stack');
   const footerSec = document.getElementById('contact');
 
@@ -871,7 +1040,7 @@
       cloudsJet.style.transform = `translate3d(${jetX}px, -50%, 0) scale(${jetScale})`;
     }
 
-    /* ----- Credentials, Stack & Footer Contrast ----- */
+    /* ----- Credentials, Projects, Stack & Footer Contrast ----- */
     if (credentialsSec) {
       const cr = credentialsSec.getBoundingClientRect();
       if (cr.top <= window.innerHeight * 0.6 && cr.bottom >= window.innerHeight * 0.2) {
@@ -881,10 +1050,19 @@
         isDarkTheme = false;
       }
     }
+    if (projectsSec) {
+      const pr = projectsSec.getBoundingClientRect();
+      if (pr.top <= window.innerHeight * 0.55 && pr.bottom >= window.innerHeight * 0.2) {
+        chapterNum = '07';
+        chapterName = 'Projects';
+        activeNavHref = '#projects';
+        isDarkTheme = false;
+      }
+    }
     if (stackSec) {
       const sr = stackSec.getBoundingClientRect();
       if (sr.top <= window.innerHeight * 0.55 && sr.bottom >= window.innerHeight * 0.2) {
-        chapterNum = '07';
+        chapterNum = '08';
         chapterName = 'Stack';
         activeNavHref = '#stack';
         isDarkTheme = false;
@@ -893,7 +1071,7 @@
     if (footerSec) {
       const fr = footerSec.getBoundingClientRect();
       if (fr.top <= window.innerHeight * 0.68) {
-        chapterNum = '07';
+        chapterNum = '08';
         chapterName = 'Contact';
         activeNavHref = '#contact';
       }
@@ -929,7 +1107,7 @@
   /* ------------------------------------------------------------------------
      8. Quick Scroll Jump via Circular Gauge Button
      ------------------------------------------------------------------------ */
-  const JUMP_TARGETS = ['#services', '#road-track', '#experience', '#fleet', '#clouds', '#credentials', '#stack', '#contact'];
+  const JUMP_TARGETS = ['#services', '#road-track', '#experience', '#fleet', '#clouds', '#credentials', '#projects', '#stack', '#contact'];
   if (scrollGauge) {
     scrollGauge.addEventListener('click', () => {
       const y = window.scrollY;
