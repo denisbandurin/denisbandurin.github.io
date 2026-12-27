@@ -211,7 +211,7 @@
     'road.kicker': 'Continuous Delivery',
     'road.text': '12 Jahre IT-Fundament — auf dem Weg in die Cloud',
     'exp.summary': 'Jede Station schärfte eine weitere Ebene des Stacks: Unternehmensnetzwerke, Linux-Betrieb, automatisierte QA bei Oracle und moderne DevOps-Automatisierung.',
-    'exp.r1.date': '2023 — heute',
+    'exp.r1.date': '2023 — 2025',
     'exp.r1.role': 'Freelance DevOps-Ingenieur',
     'exp.r1.company': 'Selbstständig · Remote',
     'exp.r1.b1': 'Aufbau von AWS-Infrastruktur als Code mit Terraform: EC2, S3, VPC, Security Groups, IAM-Rollen, RDS und Route 53.',
@@ -300,7 +300,6 @@
     'stack.f.ops': 'Observability & Ops',
     'stack.f.code': 'Backend & Daten',
     'stack.clients': 'Unterstützte Enterprise-Umgebungen',
-    'footer.eyebrow': 'Offen für Platform-Engineering-, SRE- & Cloud-Positionen',
     'footer.top': 'Nach oben'
   };
 
@@ -331,7 +330,7 @@
     'road.kicker': 'Непрерывная доставка',
     'road.text': '12 лет опыта в IT — к облачной скорости',
     'exp.summary': 'Каждый проект усиливал свой слой стека: корпоративные сети, Linux, автоматизированный QA в Oracle и современная DevOps-инфраструктура.',
-    'exp.r1.date': '2023 — н. в.',
+    'exp.r1.date': '2023 — 2025',
     'exp.r1.role': 'Freelance DevOps-инженер',
     'exp.r1.company': 'Самозанятый · Удалённо',
     'exp.r1.b1': 'Настроил инфраструктуру AWS через Terraform: EC2, S3, VPC, security groups, IAM-роли, RDS и Route 53.',
@@ -420,7 +419,6 @@
     'stack.f.ops': 'Observability и Ops',
     'stack.f.code': 'Бэкенд и БД',
     'stack.clients': 'Enterprise-среды и компании',
-    'footer.eyebrow': 'Открыт к позициям Platform Engineering / SRE / Cloud',
     'footer.top': 'Наверх'
   };
 
