@@ -4,20 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Denis Bandurin — DevOps Engineer</title>
-  <meta name="description" content="DevOps Engineer with 9+ years of IT experience. Specialized in AWS, Terraform, Kubernetes, Docker, Helm, CI/CD, Linux, Python, and Java.">
+  <meta name="description" content="DevOps Engineer with 12 years of IT experience (2015–2027). Specialized in AWS, Terraform, Kubernetes, Docker, Helm, CI/CD, Linux, Python, and Java.">
   <meta name="author" content="Denis Bandurin">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests;">
+  <link rel="canonical" href="https://banigoden.github.io/">
   <meta property="og:title" content="Denis Bandurin — DevOps Engineer">
   <meta property="og:description" content="Cloud infrastructure, container orchestration, and CI/CD automation — shipped from code to production.">
   <meta property="og:type" content="website">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:url" content="https://banigoden.github.io/">
+  <meta property="og:image" content="https://banigoden.github.io/images/myphoto.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Denis Bandurin — DevOps Engineer">
+  <meta name="twitter:description" content="DevOps Engineer with 12 years of IT experience (2015–2027). AWS, Terraform, Kubernetes, Docker, CI/CD.">
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
 
-  <!-- Fonts with full Latin & Cyrillic support -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tektur:wght@500;600;700&display=swap" rel="stylesheet">
-
+  <!-- Self-hosted SIL OFL variable fonts (Latin + Cyrillic, zero third-party requests) -->
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Denis Bandurin",
+    "jobTitle": "DevOps Engineer",
+    "url": "https://banigoden.github.io/",
+    "sameAs": [
+      "https://www.linkedin.com/in/denis--bandurin/",
+      "https://github.com/banigoden",
+      "https://t.me/Bandurin_Denis"
+    ],
+    "knowsAbout": ["AWS", "Terraform", "Kubernetes", "Docker", "Helm", "Jenkins", "GitHub Actions", "GitLab CI", "Linux", "Python", "Java", "Bash", "Prometheus", "Grafana"]
+  }
+  </script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -41,8 +61,8 @@
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" class="lang-btn active" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
       </div>
     </nav>
 
@@ -53,7 +73,7 @@
   </header>
 
   <!-- Mobile Full-Screen Glass Drawer -->
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
     <a href="#services" data-i18n="nav.services">Services</a>
     <a href="#experience" data-i18n="nav.journey">Journey</a>
     <a href="#fleet" data-i18n="nav.fleet">Platform</a>
@@ -61,8 +81,8 @@
     <a href="#stack" data-i18n="nav.stack">Stack</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
     <div class="mobile-lang-row">
-      <button type="button" class="lang-btn active" data-lang="en">EN</button>
-      <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
     </div>
   </div>
 
@@ -93,7 +113,7 @@
     <section class="track-hero" id="hero-track" aria-label="Introduction and services">
       <div class="hero-sticky">
         <!-- Anchor target for Services phase -->
-        <div id="services" style="position:absolute; top:0; left:0;" aria-hidden="true"></div>
+        <div id="services" class="services-anchor" aria-hidden="true"></div>
 
         <!-- Hero Editorial Copy -->
         <div class="hero-copy" id="hero-copy">
@@ -103,7 +123,7 @@
             <span>Bandurin</span>
           </h1>
           <p class="hero-sub" data-i18n="hero.sub">
-            Nine years in IT — engineering AWS infrastructure, Kubernetes platforms, and automated CI/CD pipelines from code to production.
+            Twelve years in IT (2015–2027) — engineering AWS infrastructure, Kubernetes platforms, and automated CI/CD pipelines from code to production.
           </p>
           <div class="hero-actions">
             <a href="#experience" class="pill-btn solid-dark">
@@ -131,7 +151,7 @@
         <div class="port-scene" id="port-scene" aria-hidden="true">
           <div class="port-baseline"></div>
           <div class="crane-rig" id="crane-rig">
-            <img src="assets/container-white.webp" class="asset-lifted-container" id="lifted-container" alt="" width="1200" height="317" decoding="async">
+            <img src="assets/container-white-end.webp" class="asset-lifted-container" id="lifted-container" alt="" width="390" height="432" decoding="async">
             <img src="assets/reach-stacker.webp" class="asset-crane" id="asset-crane" alt="" width="976" height="661" decoding="async">
           </div>
           <img src="assets/stack-containers.webp" class="asset-stack" id="asset-stack" alt="" width="878" height="458" decoding="async">
@@ -218,10 +238,11 @@
             />
             <!-- Continuing straight horizontal road out right edge (echoing T-junction in video lap_08) -->
             <path
+              id="road-horiz"
               d="M 340 450 L 1660 450"
               fill="none"
               stroke="#08090C"
-              stroke-width="200"
+              stroke-width="250"
             />
             <!-- Subtle center dashed lane marking -->
             <path
@@ -239,7 +260,7 @@
 
         <div class="road-caption">
           <div class="road-caption-kicker" data-i18n="road.kicker">Continuous Delivery</div>
-          <div class="road-caption-text" data-i18n="road.text">Turning nine years of IT roots into cloud velocity</div>
+          <div class="road-caption-text" data-i18n="road.text">Turning 12 years of IT roots into cloud velocity</div>
         </div>
       </div>
     </section>
@@ -455,7 +476,7 @@
             </div>
             <div>
               <div class="profile-name">Denis Bandurin</div>
-              <div class="profile-meta" data-i18n-html="cred.meta">DevOps Engineer<br>Based in Germany<br>9+ years in IT</div>
+              <div class="profile-meta" data-i18n-html="cred.meta">DevOps Engineer<br>Based in Germany<br>12 years in IT (2015–2027)</div>
               <div class="profile-quick-links">
                 <a class="mini-link" href="https://www.linkedin.com/in/denis--bandurin/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a class="mini-link" href="https://github.com/banigoden" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -468,7 +489,7 @@
           <div class="credentials-stream">
             <div class="about-editorial">
               <p class="about-lead" data-i18n="about.lead">
-                With over nine years in IT, I transitioned from system administration and Oracle cloud QA into DevOps — combining backend development discipline with reliable cloud infrastructure.
+                With twelve years in IT (2015–2027), I transitioned from system administration and Oracle cloud QA into DevOps — combining backend development discipline with reliable cloud infrastructure.
               </p>
               <p class="about-body" data-i18n="about.p1">
                 Since 2018 I have continuously studied software engineering and cloud tooling, completing hands-on Java courses at the University of Helsinki and TopJava, container labs via KodeKloud, and AWS architecture coursework. My focus is growing as a DevOps engineer with a strong backend stack toward a Cloud Architect role.
@@ -479,6 +500,24 @@
             </div>
 
             <div class="cert-list" id="cert-list">
+              <article class="cert-row no-thumb">
+                <div>
+                  <div class="cert-year" data-i18n="cert.badge">Certificate</div>
+                  <h3 class="cert-title" data-i18n="cert.architect.title">Cloud Architect</h3>
+                  <div class="cert-issuer" data-i18n="cert.architect.issuer">Cloud Architecture Certification</div>
+                  <p class="cert-desc" data-i18n="cert.architect.desc">Designing resilient, scalable, and secure cloud infrastructure across compute, networking, storage, IAM, and cost optimization.</p>
+                </div>
+              </article>
+
+              <article class="cert-row no-thumb">
+                <div>
+                  <div class="cert-year" data-i18n="cert.badge">Certificate</div>
+                  <h3 class="cert-title" data-i18n="cert.cyber.title">Cybersecurity</h3>
+                  <div class="cert-issuer" data-i18n="cert.cyber.issuer">Cybersecurity Certification</div>
+                  <p class="cert-desc" data-i18n="cert.cyber.desc">Security fundamentals, threat mitigation, network defense, access control, and hardening of Linux and cloud environments.</p>
+                </div>
+              </article>
+
               <article class="cert-row">
                 <div>
                   <div class="cert-year">Jul 2023</div>
@@ -486,7 +525,7 @@
                   <div class="cert-issuer">Udemy &middot; Stephane Maarek &middot; 33.5h Course Completion</div>
                   <p class="cert-desc" data-i18n="cert.aws.desc">Deep dive into AWS core services, IAM, serverless, RDS, deployment pipelines, and cloud-native application design.</p>
                 </div>
-                <button type="button" class="cert-thumb-btn" data-cert-src="images/awsI.jpeg" data-cert-title="Udemy — AWS Developer Associate (DVA-C02), July 2023">
+                <button type="button" class="cert-thumb-btn" aria-label="Open Udemy AWS Developer Associate certificate" data-cert-src="images/awsI.jpeg" data-cert-title="Udemy — AWS Developer Associate (DVA-C02), July 2023">
                   <img src="images/awsI.jpeg" alt="Udemy AWS Developer Associate course completion certificate" loading="lazy">
                   <span class="cert-thumb-hint" data-i18n="cert.view">View</span>
                 </button>
@@ -499,7 +538,7 @@
                   <div class="cert-issuer">KodeKloud &middot; Mumshad Mannambeth</div>
                   <p class="cert-desc" data-i18n="cert.docker.desc">Practical container image building, networking, volumes, Docker Compose, and orchestration fundamentals.</p>
                 </div>
-                <button type="button" class="cert-thumb-btn" data-cert-src="images/docker-certificate.png" data-cert-title="KodeKloud — Docker Hands-On Labs, June 2023">
+                <button type="button" class="cert-thumb-btn" aria-label="Open KodeKloud Docker certificate" data-cert-src="images/docker-certificate.png" data-cert-title="KodeKloud — Docker Hands-On Labs, June 2023">
                   <img src="images/docker-certificate.png" alt="KodeKloud Docker course completion certificate" loading="lazy">
                   <span class="cert-thumb-hint" data-i18n="cert.view">View</span>
                 </button>
@@ -512,7 +551,7 @@
                   <div class="cert-issuer">LinkedIn Learning &middot; Course Completion</div>
                   <p class="cert-desc" data-i18n="cert.agile.desc">Iterative delivery, Scrum workflows, cross-functional collaboration, and continuous feedback practices.</p>
                 </div>
-                <button type="button" class="cert-thumb-btn" data-cert-src="images/certificate3.jpg" data-cert-title="LinkedIn Learning — Agile Software Development, October 2022">
+                <button type="button" class="cert-thumb-btn" aria-label="Open LinkedIn Learning Agile certificate" data-cert-src="images/certificate3.jpg" data-cert-title="LinkedIn Learning — Agile Software Development, October 2022">
                   <img src="images/certificate3.jpg" alt="LinkedIn Learning Agile Software Development certificate" loading="lazy">
                   <span class="cert-thumb-hint" data-i18n="cert.view">View</span>
                 </button>
@@ -525,7 +564,7 @@
                   <div class="cert-issuer">TopJava (Java Online Projects)</div>
                   <p class="cert-desc" data-i18n="cert.topjava.desc">Full-stack enterprise app with Spring 5, Spring Security, JPA/Hibernate, PostgreSQL, REST APIs, and 100+ JUnit5 tests.</p>
                 </div>
-                <button type="button" class="cert-thumb-btn" data-cert-src="images/java-sertificate.png" data-cert-title="TopJava — Java Enterprise Developer Internship, May 2021">
+                <button type="button" class="cert-thumb-btn" aria-label="Open TopJava Java Enterprise Developer certificate" data-cert-src="images/java-sertificate.png" data-cert-title="TopJava — Java Enterprise Developer Internship, May 2021">
                   <img src="images/java-sertificate.png" alt="TopJava Java Enterprise Developer Internship certificate" loading="lazy">
                   <span class="cert-thumb-hint" data-i18n="cert.view">View</span>
                 </button>
@@ -538,7 +577,7 @@
                   <div class="cert-issuer">University of Helsinki &middot; MOOC.fi &middot; 97.6% Score</div>
                   <p class="cert-desc" data-i18n="cert.helsinki2.desc">Completed 50 programming assignments covering OOP architecture, interfaces, collections, and automated tests.</p>
                 </div>
-                <button type="button" class="cert-thumb-btn" data-cert-src="images/certificate1.jpg" data-cert-title="University of Helsinki — OOP with Java, Part II (97.6%), September 2019">
+                <button type="button" class="cert-thumb-btn" aria-label="Open University of Helsinki Java Part II certificate" data-cert-src="images/certificate1.jpg" data-cert-title="University of Helsinki — OOP with Java, Part II (97.6%), September 2019">
                   <img src="images/certificate1.jpg" alt="University of Helsinki Java Part II certificate" loading="lazy">
                   <span class="cert-thumb-hint" data-i18n="cert.view">View</span>
                 </button>
@@ -551,7 +590,7 @@
                   <div class="cert-issuer">University of Helsinki &middot; MOOC.fi &middot; 100% Score</div>
                   <p class="cert-desc" data-i18n="cert.helsinki1.desc">Completed all 109 core Java programming exercises with full marks.</p>
                 </div>
-                <button type="button" class="cert-thumb-btn" data-cert-src="images/certificate2.jpg" data-cert-title="University of Helsinki — OOP with Java, Part I (100%), September 2017">
+                <button type="button" class="cert-thumb-btn" aria-label="Open University of Helsinki Java Part I certificate" data-cert-src="images/certificate2.jpg" data-cert-title="University of Helsinki — OOP with Java, Part I (100%), September 2017">
                   <img src="images/certificate2.jpg" alt="University of Helsinki Java Part I certificate" loading="lazy">
                   <span class="cert-thumb-hint" data-i18n="cert.view">View</span>
                 </button>
@@ -582,11 +621,11 @@
             <h2 data-i18n="stack.title">Stack &amp; environments</h2>
           </div>
           <div class="matrix-filters" role="group" aria-label="Filter technologies">
-            <button type="button" class="filter-btn active" data-filter="all" data-i18n="stack.f.all">All</button>
-            <button type="button" class="filter-btn" data-filter="cloud" data-i18n="stack.f.cloud">Cloud &amp; IaC</button>
-            <button type="button" class="filter-btn" data-filter="cicd" data-i18n="stack.f.cicd">Containers &amp; CI/CD</button>
-            <button type="button" class="filter-btn" data-filter="code" data-i18n="stack.f.code">Backend &amp; Data</button>
-            <button type="button" class="filter-btn" data-filter="ops" data-i18n="stack.f.ops">Ops &amp; QA</button>
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" data-i18n="stack.f.all">All</button>
+            <button type="button" class="filter-btn" data-filter="cloud" aria-pressed="false" data-i18n="stack.f.cloud">Cloud &amp; IaC</button>
+            <button type="button" class="filter-btn" data-filter="cicd" aria-pressed="false" data-i18n="stack.f.cicd">Containers &amp; CI/CD</button>
+            <button type="button" class="filter-btn" data-filter="code" aria-pressed="false" data-i18n="stack.f.code">Backend &amp; Data</button>
+            <button type="button" class="filter-btn" data-filter="ops" aria-pressed="false" data-i18n="stack.f.ops">Ops &amp; QA</button>
           </div>
         </div>
 
@@ -636,7 +675,7 @@
         </a>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Denis Bandurin</span>
+        <span>&copy; 2027 Denis Bandurin</span>
         <a href="#top" class="footer-back-top">
           <span data-i18n="footer.top">Back to top</span>
           <span aria-hidden="true">&uarr;</span>
@@ -646,7 +685,7 @@
   </footer>
 
   <!-- High-Res Certificate Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" aria-hidden="true">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" aria-hidden="true" inert>
     <div class="lightbox-card">
       <div class="lightbox-img-wrap">
         <img id="lightbox-img" src="" alt="">

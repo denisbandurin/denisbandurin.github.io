@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://banigoden.github.io/sitemap.xml

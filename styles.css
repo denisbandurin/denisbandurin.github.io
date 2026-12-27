@@ -9,8 +9,9 @@
   --bg-surface: #f4f6fa;
   --ink-obsidian: #08090c;
   --ink-dark-soft: #1a1d24;
-  --ink-body: #3e4452;
-  --ink-muted: #9aa3b2;
+  --ink-body: #343b48;
+  --ink-muted: #586274;
+  --ink-muted-display: #8e97a6;
   --ink-ghost: #eceff4;
   --cobalt: #011c8e;
   --cobalt-mid: #042bc9;
@@ -657,7 +658,7 @@ button {
 
 .hero-title span {
   display: block;
-  color: var(--ink-muted);
+  color: var(--ink-muted-display);
 }
 
 .hero-sub {
@@ -766,8 +767,8 @@ button {
 .crane-rig {
   position: absolute;
   bottom: 3%;
-  left: clamp(24px, 28vw, 440px);
-  width: clamp(290px, 39vw, 600px);
+  left: clamp(24px, 21vw, 310px);
+  width: clamp(300px, 41vw, 620px);
   transform-origin: bottom center;
   will-change: transform, opacity;
   z-index: 8;
@@ -782,25 +783,26 @@ button {
 .asset-stack {
   position: absolute;
   bottom: 3%;
-  right: clamp(16px, 5vw, 92px);
-  width: clamp(170px, 22vw, 330px);
+  right: clamp(16px, 5vw, 88px);
+  width: clamp(175px, 23vw, 345px);
   height: auto;
   transform-origin: bottom center;
   will-change: transform, opacity;
   z-index: 6;
 }
 
+/* Exact end-door matched to standing black/red doors — clamped dead-center beneath spreader */
 .asset-lifted-container {
   position: absolute;
-  top: 41%;
+  top: 41.2%;
   left: 88.1%;
-  width: 68%;
+  width: 26%;
   height: auto;
   transform: translate(-50%, 0);
   transform-origin: top center;
   will-change: transform, opacity;
   z-index: 7;
-  filter: drop-shadow(0 18px 24px rgba(8, 9, 12, 0.1));
+  filter: drop-shadow(0 16px 24px rgba(8, 9, 12, 0.12));
 }
 
 /* Side-Profile Semi-Truck Driving Along the White/Black Horizon */
@@ -857,8 +859,14 @@ button {
   text-transform: uppercase;
 }
 
+.services-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
 .services-big-headline .muted-line {
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.56);
 }
 
 .services-side-copy {
@@ -963,7 +971,8 @@ button {
   position: absolute;
   top: 0;
   left: 0;
-  width: clamp(210px, 23vw, 340px);
+  width: clamp(290px, 31vw, 450px);
+  max-width: none;
   height: auto;
   transform-origin: center center;
   will-change: transform;
@@ -1007,7 +1016,7 @@ button {
   position: relative;
   background: var(--bg-paper);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(110px, 16vw, 230px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) clamp(140px, 18vw, 260px) minmax(0, 1fr);
   min-height: 220vh;
 }
 
@@ -1036,7 +1045,7 @@ button {
 
 .milestones-heading .muted {
   display: block;
-  color: var(--ink-muted);
+  color: var(--ink-muted-display);
 }
 
 .milestones-summary {
@@ -1046,11 +1055,12 @@ button {
   color: var(--ink-body);
 }
 
-/* Central Obsidian Vertical Lane */
+/* Central Obsidian Vertical Lane (overflow visible so rotated 40ft container is NEVER clipped) */
 .milestones-lane {
   position: relative;
   background: var(--ink-obsidian);
-  overflow: clip;
+  overflow: visible;
+  z-index: 3;
 }
 
 .lane-dashes {
@@ -1062,8 +1072,8 @@ button {
   transform: translateX(-50%);
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.14) 0px,
-    rgba(255, 255, 255, 0.14) 22px,
+    rgba(255, 255, 255, 0.16) 0px,
+    rgba(255, 255, 255, 0.16) 22px,
     transparent 22px,
     transparent 56px
   );
@@ -1072,23 +1082,23 @@ button {
 
 .lane-truck-sticky {
   position: sticky;
-  top: 50vh;
-  transform: translateY(-50%);
+  top: calc(50dvh - 250px);
+  height: 500px;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px 0;
   z-index: 3;
   pointer-events: none;
 }
 
-/* Vertical truck container (top-down rotated 90deg pointing DOWN!) */
+/* Bigger unclipped vertical 40ft container truck (rotated 90deg pointing DOWN!) */
 .lane-truck-img {
-  width: clamp(190px, 18vw, 270px);
+  width: clamp(320px, 33vw, 470px);
   max-width: none;
   height: auto;
   transform: rotate(90deg);
-  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+  transform-origin: center center;
+  filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.58));
 }
 
 .milestones-right {
@@ -1500,7 +1510,7 @@ button {
 }
 
 .section-big-title .muted {
-  color: var(--ink-muted);
+  color: var(--ink-muted-display);
 }
 
 .credentials-split {
@@ -1901,7 +1911,7 @@ button {
 }
 
 .footer-title .muted {
-  color: rgba(255, 255, 255, 0.32);
+  color: rgba(255, 255, 255, 0.52);
 }
 
 .footer-actions {
@@ -2161,12 +2171,12 @@ button {
 @media (max-width: 520px) {
   .crane-rig {
     left: 2%;
-    width: 265px;
+    width: 245px;
     bottom: 6%;
   }
   .asset-stack {
-    right: 8px;
-    width: 145px;
+    right: 6px;
+    width: 132px;
     bottom: 6%;
   }
   .ocean-features {
