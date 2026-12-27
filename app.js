@@ -193,7 +193,7 @@
     'nav.stack': 'Stack',
     'nav.contact': 'Kontakt',
     'hero.eyebrow': 'Platform- & SRE-Ingenieur · Deutschland',
-    'hero.sub': 'Zwölf Jahre IT-Erfahrung (2015–2027) — Internal Developer Platforms, GitOps-Auslieferung, FinOps-Kostenkontrolle, DevSecOps-Compliance und OpenTelemetry-Observability.',
+    'hero.sub': 'Zwölf Jahre IT-Erfahrung (seit 2015) — Internal Developer Platforms, GitOps-Auslieferung, FinOps-Kostenkontrolle, DevSecOps-Compliance und OpenTelemetry-Observability.',
     'hero.cta': 'Werdegang ansehen',
     'hero.cv': 'Lebenslauf (PDF)',
     'hero.contact': 'Kontakt',
@@ -211,6 +211,9 @@
     'road.kicker': 'Continuous Delivery',
     'road.text': '12 Jahre IT-Fundament — auf dem Weg in die Cloud',
     'exp.summary': 'Jede Station schärfte eine weitere Ebene des Stacks: Unternehmensnetzwerke, Linux-Betrieb, automatisierte QA bei Oracle und moderne DevOps-Automatisierung.',
+    'exp.r0.date': '2025 — heute',
+    'exp.r0.role': 'DevOps-Ingenieur',
+    'exp.r0.company': 'SYFIT GmbH · Deutschland',
     'exp.r1.date': '2023 — 2025',
     'exp.r1.role': 'Freelance DevOps-Ingenieur',
     'exp.r1.company': 'Selbstständig · Remote',
@@ -251,7 +254,7 @@
     'clouds.kicker': 'Cloud-Architektur',
     'clouds.title': 'Skalierung über Bare Metal hinaus',
     'cred.eyebrow': 'Profil & Ausbildung',
-    'about.lead': 'Mit zwölf Jahren IT-Erfahrung (2015–2027) entwickelte ich mich von Systemadministration und Cloud-QA bei Oracle hin zu Platform Engineering & SRE — weg vom reinen DevOps hin zu internen Self-Service-Plattformen.',
+    'about.lead': 'Mit zwölf Jahren IT-Erfahrung (seit 2015) entwickelte ich mich von Systemadministration und Cloud-QA bei Oracle hin zu Platform Engineering & SRE — weg vom reinen DevOps hin zu internen Self-Service-Plattformen.',
     'about.p1': 'Seit 2018 bilde ich mich konsequent in Softwareentwicklung und Cloud-Technologien weiter — darunter Java-Kurse an der Universität Helsinki und TopJava, Docker-Praxislabs bei KodeKloud sowie AWS-Kursarbeit. Mein Ziel ist die Entwicklung zum Cloud Architect.',
     'about.p2': 'Abseits von Terminal und Terraform bin ich ruhig und geduldig. Ausgleich finde ich bei Volleyball, Fotografie und Reisen.',
     'cert.view': 'Ansehen',
@@ -312,7 +315,7 @@
     'nav.stack': 'Стек',
     'nav.contact': 'Контакты',
     'hero.eyebrow': 'Platform & SRE-инженер · Германия',
-    'hero.sub': 'Двенадцать лет в IT (2015–2027) — создаю внутренние self-service платформы (IDP), GitOps-доставку, FinOps-контроль, DevSecOps-комплаенс и наблюдаемость на OpenTelemetry.',
+    'hero.sub': 'Двенадцать лет в IT (с 2015) — создаю внутренние self-service платформы (IDP), GitOps-доставку, FinOps-контроль, DevSecOps-комплаенс и наблюдаемость на OpenTelemetry.',
     'hero.cta': 'Смотреть опыт',
     'hero.cv': 'Скачать CV (PDF)',
     'hero.contact': 'Связаться',
@@ -330,6 +333,9 @@
     'road.kicker': 'Непрерывная доставка',
     'road.text': '12 лет опыта в IT — к облачной скорости',
     'exp.summary': 'Каждый проект усиливал свой слой стека: корпоративные сети, Linux, автоматизированный QA в Oracle и современная DevOps-инфраструктура.',
+    'exp.r0.date': '2025 — н. в.',
+    'exp.r0.role': 'DevOps-инженер',
+    'exp.r0.company': 'SYFIT GmbH · Германия',
     'exp.r1.date': '2023 — 2025',
     'exp.r1.role': 'Freelance DevOps-инженер',
     'exp.r1.company': 'Самозанятый · Удалённо',
@@ -370,7 +376,7 @@
     'clouds.kicker': 'Облачная архитектура',
     'clouds.title': 'Масштаб за пределами железа',
     'cred.eyebrow': 'Профиль и образование',
-    'about.lead': 'За двенадцать лет в IT (2015–2027) я прошёл путь от системного администрирования и облачного QA в Oracle к Platform Engineering & SRE — развивая внутренние self-service платформы вместо разрозненного DevOps.',
+    'about.lead': 'За двенадцать лет в IT (с 2015) я прошёл путь от системного администрирования и облачного QA в Oracle к Platform Engineering & SRE — развивая внутренние self-service платформы вместо разрозненного DevOps.',
     'about.p1': 'С 2018 года постоянно развиваюсь в разработке и облаках: прошёл курсы Java в Университете Хельсинки и TopJava, практические лабораторные по Docker в KodeKloud и курс AWS. Цель — вырасти до позиции Cloud/DevOps-архитектора.',
     'about.p2': 'Вне терминала и Terraform-планов я спокойный и терпеливый человек. В свободное время увлекаюсь волейболом, фотографией и путешествиями.',
     'cert.view': 'Открыть',
@@ -450,9 +456,9 @@
       ru: [{ t: 'О себе и' }, { br: true }, { t: 'сертификаты', cls: 'muted' }]
     },
     'cred.meta': {
-      en: [{ t: 'Platform & SRE Engineer' }, { br: true }, { t: 'Based in Germany' }, { br: true }, { t: '12 years in IT (2015–2027)' }],
-      de: [{ t: 'Platform- & SRE-Ingenieur' }, { br: true }, { t: 'Standort Deutschland' }, { br: true }, { t: '12 Jahre IT (2015–2027)' }],
-      ru: [{ t: 'Platform & SRE-инженер' }, { br: true }, { t: 'Германия' }, { br: true }, { t: '12 лет в IT (2015–2027)' }]
+      en: [{ t: 'Platform & SRE Engineer' }, { br: true }, { t: 'Based in Germany' }, { br: true }, { t: '12 years in IT (since 2015)' }],
+      de: [{ t: 'Platform- & SRE-Ingenieur' }, { br: true }, { t: 'Standort Deutschland' }, { br: true }, { t: '12 Jahre IT (seit 2015)' }],
+      ru: [{ t: 'Platform & SRE-инженер' }, { br: true }, { t: 'Германия' }, { br: true }, { t: '12 лет в IT (с 2015)' }]
     },
     'proj.title': {
       en: [{ t: 'Projects &' }, { br: true }, { t: 'case studies', cls: 'muted' }],
@@ -960,7 +966,7 @@
       chapterNum = '04';
       chapterName = 'Journey';
       activeNavHref = '#experience';
-      telemetry = '2015 — 2027';
+      telemetry = '2015 — NOW';
     }
 
     /* ----- CHAPTER 5: Deep Cobalt Ocean & Container Ship Zoom-Out ----- */
