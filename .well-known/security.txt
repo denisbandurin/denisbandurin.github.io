@@ -1,4 +1,4 @@
 Contact: mailto:banigoden@gmail.com
 Expires: 2027-12-27T00:00:00.000Z
 Preferred-Languages: en, ru
-Canonical: https://banigoden.github.io/.well-known/security.txt
+Canonical: https://denisbandurin.github.io/.well-known/security.txt
